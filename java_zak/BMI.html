@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI</title>
+</head>
+<body>
+    <p id="vysledek"></p>
+    <P id="bmi"></P>
+    <script>
+        let vaha = Number(prompt("zadej svou váhu: "));
+        let vyska = Number(prompt("zadej svou výšku: "));
+        vyska = vyska / 100;
+
+        let bmi = vaha / (vyska * vyska);
+
+        document.getElementById("bmi").innerHTML
+            = "BMI skore : " + bmi;
+
+        if (bmi < 18.5){
+            document.getElementById("vysledek").innerHTML
+            = "podváha";
+        }
+        else if (bmi < 25){
+            document.getElementById("vysledek").innerHTML
+            = "norma";
+
+        }
+        else if (bmi < 30){
+            document.getElementById("vysledek").innerHTML
+            = "nadváha";
+        }
+        else {
+            document.getElementById("vysledek").innerHTML
+            = "obezita";
+        }
+    </script>
+</body>
+</html>

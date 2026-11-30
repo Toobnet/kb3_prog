@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dospeli</title>
+</head>
+<body>
+    <p id="dospělí"></p>
+    <script>
+        let cislo = Number(prompt("zasdej svůj věk: "));
+        let dopeli;
+
+        if (cislo > 17){
+            document.getElementById("dospělí").innerHTML =
+            "je dospělí.";
+        }
+        else {
+            document.getElementById("dospělí").innerHTML =
+            "není dospělí.";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kladny</title>
+</head>
+<body>
+    <p id="vysledek"></p>
+    <p id="znamenko"></p>
+    <script>
+        let cislo1 = Number(prompt("zasdej desetiné číslo: "));
+        let cislo2 = Number(prompt("zasdej desetiné číslo: "));
+        let dopeli;
+
+        let soucet = cislo1 + cislo2;
+
+        document.getElementById("vysledek").innerHTML =
+            "Součet: " + soucet;
+
+        if (soucet > 0) {
+            document.getElementById("znamenko").innerHTML =
+            "Součet je kladný.";
+        } else if (soucet == 0) {
+            document.getElementById("znamenko").innerHTML =
+            "Součet je nulový.";
+        } else {
+            document.getElementById("znamenko").innerHTML =
+            "Součet je záporný.";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="vysledek"></p>
+    <script>
+        let cislo = Number(prompt("Zadej celé číslo:"));
+        let zprava
+
+        if (cislo % 2 == 0){
+            zprava = "Číslo " + cislo + " je sudé.";
+        }
+        else{
+            zprava = "Číslo " + cislo + " je liché.";
+        }
+        document.getElementById("vysledek").innerHTML = zprava;
+    </script>
+</body>
+</html>
