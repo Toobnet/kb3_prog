@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="vysledek"></p>
+    <script>
+         let mesic = Number(prompt("Zadej měsíc:"));
+         if (mesic == 1 || mesic == 3 || mesic == 5 || mesic == 7 || mesic == 8 || mesic == 10 || mesic == 12) {
+            document.getElementById("vysledek").innerHTML = "měsíc má 31 dní";
+         }
+
+         else if (mesic == 4 || mesic == 6 || mesic == 9 || mesic == 11) {
+            document.getElementById("vysledek").innerHTML = "měsíc má 30 dní";
+         }
+         else {
+            document.getElementById("vysledek").innerHTML = "měsíc má 28 dní";
+        }   
+    </script>
+</body>
+</html>
