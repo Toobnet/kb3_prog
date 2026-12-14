@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>funkce</title>
+</head>
+<body>
+    <p id="pozdrav"></p><br>
+    <script>
+        function tretiMocnina(x) {
+           return x*x*x;
+        }
+
+        function soucet(a, b) {
+           return a+b;
+        }
+
+        function pozdravUzivatele() {
+           document.getElementById("pozdrav").innerHTML
+                ="Ahoj světe!";
+        }
+
+        pozdravUzivatele()
+
+        let vysledek = soucet(5, 12);
+        
+        document.write( tretiMocnina(3) + "<br>");
+
+        document.write( tretiMocnina(5) + "<br>");
+    </script>
+</body>
+</html>

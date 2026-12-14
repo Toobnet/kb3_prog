@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img id="cookie" src="cookie.png" alt="Cookie" onclick="clickCookie()">
+    <p id="score">Score: <span id="scoreValue">0</span></p>
+    <script>
+        function clickCookie() {
+            score += clickValue;
+            updateScore();
+
+            checkAchievements();
+        }
+
+        function updateScore() {
+            document.getElementById("scoreValue").innerText = score;
+        }
+    </script>
+</body>
+</html>
