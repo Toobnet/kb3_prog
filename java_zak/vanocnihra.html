@@ -1,0 +1,1058 @@
+Tady je celý `index.html` — bez stromečku mezi postavičkami, s vánočními ozdobami na okraji desky a animovanou kostkou. Nahraď jím celý obsah svého souboru:
+
+```html
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vánoční Člověče, nezlob se!</title>
+
+  <style>
+    :root {
+      --cream: #fffaf0;
+      --green: #174c3b;
+      --shadow: 0 20px 60px #061f1b66;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      color: #244338;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 16%, #ffffffaa 0 1px, transparent 2px),
+        radial-gradient(circle at 73% 28%, #ffffffaa 0 1px, transparent 2px),
+        radial-gradient(circle at 36% 81%, #ffffffaa 0 1px, transparent 2px),
+        radial-gradient(circle at 90% 76%, #ffffffaa 0 1px, transparent 2px),
+        radial-gradient(ellipse at center, #17624c, #082e29 75%);
+      background-size: 75px 82px, 91px 103px, 113px 97px, 84px 116px, auto;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    .game {
+      width: min(100%, 980px);
+      padding: clamp(16px, 3vw, 30px);
+      border: 1px solid #e3d7b9;
+      border-radius: 24px;
+      background: var(--cream);
+      box-shadow: var(--shadow);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #23513e;
+      font-family: Georgia, serif;
+      font-size: clamp(1.55rem, 4vw, 2.25rem);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      color: #758478;
+      font-size: .92rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .board-wrap {
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid #e5ddc9;
+      border-radius: 19px;
+      background: linear-gradient(145deg, #f5f1df, #e9efdc);
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .side {
+      display: grid;
+      gap: 12px;
+    }
+
+    .panel {
+      padding: 15px;
+      border: 1px solid #ece4d1;
+      border-radius: 15px;
+      background: #fffdf7;
+    }
+
+    .turn-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+      font-weight: 750;
+    }
+
+    .turn-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #c74e42;
+      box-shadow: 0 0 0 4px #c74e4220;
+    }
+
+    .status {
+      min-height: 42px;
+      color: #62766b;
+      font-size: .9rem;
+      line-height: 1.45;
+    }
+
+    .dice {
+      width: 58px;
+      height: 58px;
+      margin: 10px auto 13px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #dcd2b9;
+      border-radius: 15px;
+      background: white;
+      color: #315846;
+      font-size: 2rem;
+      font-weight: 800;
+      box-shadow: 0 4px 0 #e6decc;
+      transform-origin: center;
+    }
+
+    .dice.rolling {
+      color: #b27d15;
+      border-color: #e3bd58;
+      animation: dice-roll .14s linear infinite;
+    }
+
+    @keyframes dice-roll {
+      0%   { transform: rotate(-10deg) scale(1); }
+      25%  { transform: rotate(9deg) scale(1.08); }
+      50%  { transform: rotate(-7deg) scale(.96); }
+      75%  { transform: rotate(11deg) scale(1.06); }
+      100% { transform: rotate(-10deg) scale(1); }
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #235c47;
+      color: white;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .15s, opacity .15s, background .15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: #174a39;
+    }
+
+    .btn:disabled {
+      opacity: .48;
+      cursor: not-allowed;
+    }
+
+    .btn.secondary {
+      background: #e9efe7;
+      color: #315846;
+    }
+
+    .btn.secondary:hover:not(:disabled) {
+      background: #dce8dc;
+    }
+
+    .players {
+      display: grid;
+      gap: 8px;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: #f5f3e9;
+      font-size: .87rem;
+    }
+
+    .player-row.active {
+      outline: 2px solid #c4a85d;
+      background: #fff7df;
+    }
+
+    .player-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .player-type {
+      margin-left: auto;
+      color: #8b958b;
+      font-size: .75rem;
+    }
+
+    .hint {
+      margin: 0;
+      color: #839087;
+      font-size: .76rem;
+      line-height: 1.4;
+    }
+
+    .edge-decoration {
+      pointer-events: none;
+      user-select: none;
+      opacity: .9;
+    }
+
+    .token {
+      cursor: default;
+    }
+
+    .token.movable {
+      cursor: pointer;
+      animation: pulse 1s infinite;
+    }
+
+    .token.movable circle {
+      stroke: #fff;
+      stroke-width: 5;
+    }
+
+    .token text {
+      pointer-events: none;
+      font-size: 19px;
+      text-anchor: middle;
+      dominant-baseline: "middle"
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 2px #d49c28);
+      }
+
+      50% {
+        filter: drop-shadow(0 0 10px #edbd45);
+      }
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      padding: 18px;
+      display: grid;
+      place-items: center;
+      background: #062c27bd;
+    }
+
+    .modal[hidden] {
+      display: none;
+    }
+
+    .dialog {
+      width: min(100%, 440px);
+      padding: 24px;
+      border: 1px solid #e2d8bf;
+      border-radius: 20px;
+      background: var(--cream);
+      box-shadow: var(--shadow);
+    }
+
+    .dialog h2 {
+      margin: 0 0 6px;
+      color: #23513e;
+      font-family: Georgia, serif;
+    }
+
+    .dialog p {
+      margin: 0 0 18px;
+      color: #718076;
+      font-size: .9rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin: 13px 0;
+    }
+
+    .field label {
+      color: #42594d;
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .field select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ded6c3;
+      border-radius: 9px;
+      color: #315846;
+      background: white;
+    }
+
+    .modal-note {
+      margin-top: 12px !important;
+      font-size: .78rem !important;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 12px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .panel.players-panel {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .side {
+        grid-template-columns: 1fr;
+      }
+
+      .panel.players-panel {
+        grid-column: auto;
+      }
+
+      .game {
+        padding: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="game">
+    <header>
+      <h1>🎄 Vánoční Člověče, nezlob se! 🎄</h1>
+      <p class="subtitle">Hoď šestku, vydej figurku a dostaň ji bezpečně do cíle.</p>
+    </header>
+
+    <section class="layout">
+      <div class="board-wrap">
+        <svg
+          id="board"
+          viewBox="0 0 640 640"
+          role="img"
+          aria-label="Hrací deska vánočního Člověče, nezlob se"
+        ></svg>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <div class="turn-label">
+            <span class="turn-dot" id="turnDot"></span>
+            <span id="turnName">Připraveno ke hře</span>
+          </div>
+
+          <div class="status" id="status">Nastav hru a můžeš začít.</div>
+          <div class="dice" id="dice" aria-label="Hod kostkou">—</div>
+          <button class="btn" id="rollBtn" disabled>🎲 Hodit kostkou</button>
+        </div>
+
+        <div class="panel players-panel">
+          <div class="players" id="players"></div>
+        </div>
+
+        <div class="panel">
+          <button class="btn secondary" id="newGameBtn">⚙️ Nová hra</button>
+          <p class="hint" style="margin-top:10px">
+            Na šestku vyjdeš z domečku. Šestka dává další tah.
+            Do cíle musíš hodit přesný počet.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="setupModal">
+    <div class="dialog">
+      <h2>Začínáme! ✨</h2>
+      <p>Nastav počet hráčů a svoji figurku. Ostatní hráče ovládají počítačoví soupeři.</p>
+
+      <div class="field">
+        <label for="playerCount">Počet hráčů</label>
+        <select id="playerCount">
+          <option value="2">2 hráči</option>
+          <option value="3">3 hráči</option>
+          <option value="4" selected>4 hráči</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="playerColor">Tvoje barva</label>
+        <select id="playerColor">
+          <option value="red">Červená</option>
+          <option value="green">Zelená</option>
+          <option value="yellow">Žlutá</option>
+          <option value="blue">Modrá</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="playerSymbol">Tvoje vánoční postavička</label>
+        <select id="playerSymbol">
+          <option>🎅</option>
+          <option>🧝</option>
+          <option>🦌</option>
+          <option>⛄</option>
+        </select>
+      </div>
+
+      <button class="btn" id="startBtn">🎁 Spustit hru</button>
+      <p class="modal-note">Figurky soupeřů dostanou náhodné vánoční symboly.</p>
+    </div>
+  </div>
+
+  <script>
+    const NS = "http://www.w3.org/2000/svg";
+    const board = document.getElementById("board");
+
+    const colors = {
+      red: {
+        name: "Červená",
+        hex: "#c74e42",
+        pale: "#f2d3ca",
+        start: 0,
+        angle: -90
+      },
+      green: {
+        name: "Zelená",
+        hex: "#378263",
+        pale: "#cde4d2",
+        start: 13,
+        angle: 0
+      },
+      yellow: {
+        name: "Žlutá",
+        hex: "#d6a42e",
+        pale: "#f1e2ae",
+        start: 26,
+        angle: 90
+      },
+      blue: {
+        name: "Modrá",
+        hex: "#4387bd",
+        pale: "#cfe2ef",
+        start: 39,
+        angle: 180
+      }
+    };
+
+    const colorOrder = ["red", "green", "yellow", "blue"];
+    const symbols = ["🎅", "🧝", "🦌", "⛄"];
+    const center = { x: 320, y: 320 };
+    const ringRadius = 205;
+
+    const track = Array.from({ length: 52 }, (_, i) => {
+      const angle = (-90 + i * 360 / 52) * Math.PI / 180;
+
+      return {
+        x: center.x + Math.cos(angle) * ringRadius,
+        y: center.y + Math.sin(angle) * ringRadius
+      };
+    });
+
+    let players = [];
+    let current = 0;
+    let die = null;
+    let phase = "setup";
+    let movable = [];
+    let busy = false;
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(NS, tag);
+
+      for (const [key, value] of Object.entries(attrs)) {
+        el.setAttribute(key, value);
+      }
+
+      return el;
+    }
+
+    function addText(parent, x, y, text, attrs = {}) {
+      const el = svgEl("text", { x, y, ...attrs });
+      el.textContent = text;
+      parent.appendChild(el);
+      return el;
+    }
+
+    function lanePoint(colorKey, laneStep) {
+      const angle = colors[colorKey].angle * Math.PI / 180;
+      const radius = 170 - laneStep * 31;
+
+      return {
+        x: center.x + Math.cos(angle) * radius,
+        y: center.y + Math.sin(angle) * radius
+      };
+    }
+
+    function homePosition(player, index) {
+      const bases = {
+        red: { x: 145, y: 145 },
+        green: { x: 495, y: 145 },
+        yellow: { x: 495, y: 495 },
+        blue: { x: 145, y: 495 }
+      };
+
+      const base = bases[player.color];
+      const offsets = [
+        { x: -26, y: -26 },
+        { x: 26, y: -26 },
+        { x: -26, y: 26 },
+        { x: 26, y: 26 }
+      ];
+
+      return {
+        x: base.x + offsets[index].x,
+        y: base.y + offsets[index].y
+      };
+    }
+
+    function positionFor(player, piece) {
+      if (piece.progress < 0) {
+        return homePosition(player, piece.index);
+      }
+
+      if (piece.progress <= 51) {
+        return track[(colors[player.color].start + piece.progress) % 52];
+      }
+
+      if (piece.progress <= 56) {
+        return lanePoint(player.color, piece.progress - 52);
+      }
+
+      return center;
+    }
+
+    function drawBoard() {
+      board.replaceChildren();
+
+      board.appendChild(svgEl("rect", {
+        x: 4,
+        y: 4,
+        width: 632,
+        height: 632,
+        rx: 28,
+        fill: "#f8f4e6",
+        stroke: "#d8d3bf",
+        "stroke-width": 3
+      }));
+
+      const bases = {
+        red: { x: 64, y: 64 },
+        green: { x: 414, y: 64 },
+        yellow: { x: 414, y: 414 },
+        blue: { x: 64, y: 414 }
+      };
+
+      // Barevné domečky pro figurky.
+      for (const key of colorOrder) {
+        const base = bases[key];
+
+        board.appendChild(svgEl("rect", {
+          x: base.x,
+          y: base.y,
+          width: 160,
+          height: 160,
+          rx: 25,
+          fill: colors[key].pale,
+          stroke: colors[key].hex,
+          "stroke-width": 2
+        }));
+
+        board.appendChild(svgEl("rect", {
+          x: base.x + 25,
+          y: base.y + 25,
+          width: 110,
+          height: 110,
+          rx: 20,
+          fill: "#fffdf8",
+          stroke: "#ffffff",
+          "stroke-width": 3
+        }));
+
+        addText(board, base.x + 80, base.y + 19, colors[key].name, {
+          "text-anchor": "middle",
+          fill: colors[key].hex,
+          "font-size": 14,
+          "font-weight": 700
+        });
+      }
+
+      // Barevné cestičky vedoucí do cíle.
+      for (const key of colorOrder) {
+        const points = [0, 1, 2, 3, 4].map(i => lanePoint(key, i));
+        const startPoint = track[colors[key].start];
+        const laneStart = lanePoint(key, 0);
+
+        board.appendChild(svgEl("line", {
+          x1: startPoint.x,
+          y1: startPoint.y,
+          x2: laneStart.x,
+          y2: laneStart.y,
+          stroke: colors[key].hex,
+          "stroke-width": 5,
+          opacity: .35
+        }));
+
+        points.forEach(point => {
+          board.appendChild(svgEl("circle", {
+            cx: point.x,
+            cy: point.y,
+            r: 13,
+            fill: colors[key].pale,
+            stroke: colors[key].hex,
+            "stroke-width": 2
+          }));
+        });
+      }
+
+      // Vnější okruh hracích polí.
+      board.appendChild(svgEl("circle", {
+        cx: center.x,
+        cy: center.y,
+        r: ringRadius,
+        fill: "none",
+        stroke: "#d8d7c9",
+        "stroke-width": 3,
+        "stroke-dasharray": "3 7"
+      }));
+
+      track.forEach((point, i) => {
+        const startKey = colorOrder.find(key => colors[key].start === i);
+
+        board.appendChild(svgEl("circle", {
+          cx: point.x,
+          cy: point.y,
+          r: 13,
+          class: startKey ? "cell start" : "cell",
+          fill: startKey ? colors[startKey].pale : "#fffdf7",
+          stroke: startKey ? colors[startKey].hex : "#d7d8ca",
+          "stroke-width": startKey ? 5 : 2
+        }));
+      });
+
+      // Vánoční hvězda uprostřed desky.
+      const starPoints = [];
+
+      for (let i = 0; i < 10; i++) {
+        const angle = (-90 + i * 36) * Math.PI / 180;
+        const radius = i % 2 === 0 ? 54 : 25;
+        starPoints.push(
+          `${center.x + Math.cos(angle) * radius},${center.y + Math.sin(angle) * radius}`
+        );
+      }
+
+      board.appendChild(svgEl("polygon", {
+        points: starPoints.join(" "),
+        fill: "#f2c94c",
+        stroke: "#c49628",
+        "stroke-width": 3
+      }));
+
+      addText(board, center.x, center.y + 5, "✦", {
+        "text-anchor": "middle",
+        fill: "#fff6c7",
+        "font-size": 21
+      });
+
+      // Vánoční ozdoby rozmístěné kolem polí na okraji desky.
+      const decorations = [
+        { x: 320, y: 34, icon: "❄", size: 24 },
+        { x: 320, y: 606, icon: "✨", size: 22 },
+        { x: 34, y: 320, icon: "❄", size: 22 },
+        { x: 606, y: 320, icon: "🔔", size: 21 },
+        { x: 320, y: 78, icon: "✦", size: 13 },
+        { x: 320, y: 562, icon: "✦", size: 13 },
+        { x: 78, y: 320, icon: "✦", size: 13 },
+        { x: 562, y: 320, icon: "✦", size: 13 },
+        { x: 83, y: 83, icon: "❄", size: 18 },
+        { x: 557, y: 83, icon: "✨", size: 18 },
+        { x: 83, y: 557, icon: "✨", size: 18 },
+        { x: 557, y: 557, icon: "❄", size: 18 }
+      ];
+
+      decorations.forEach(item => {
+        addText(board, item.x, item.y, item.icon, {
+          class: "edge-decoration",
+          "text-anchor": "middle",
+          "dominant-baseline": "central",
+          "font-size": item.size
+        });
+      });
+
+      drawPieces();
+    }
+
+    function drawPieces() {
+      board.querySelectorAll(".token").forEach(token => token.remove());
+
+      players.forEach(player => {
+        player.pieces.forEach(piece => {
+          const position = positionFor(player, piece);
+          const key = `${player.id}-${piece.index}`;
+          const isMovable = movable.includes(key);
+
+          const group = svgEl("g", {
+            class: `token ${isMovable ? "movable" : ""}`,
+            "data-player": player.id,
+            "data-piece": piece.index
+          });
+
+          if (isMovable) {
+            group.addEventListener("click", () => movePiece(player, piece));
+          }
+
+          group.appendChild(svgEl("circle", {
+            cx: position.x,
+            cy: position.y,
+            r: 17,
+            fill: colors[player.color].hex,
+            stroke: "#fffdf5",
+            "stroke-width": 3
+          }));
+
+          addText(group, position.x, position.y + 1, player.symbol, {
+            "text-anchor": "middle",
+            "dominant-baseline": "central"
+          });
+
+          board.appendChild(group);
+        });
+      });
+    }
+
+    function startGame() {
+      const count = Number(document.getElementById("playerCount").value);
+      const humanColor = document.getElementById("playerColor").value;
+      const humanSymbol = document.getElementById("playerSymbol").value;
+      const startIndex = colorOrder.indexOf(humanColor);
+
+      players = [];
+
+      for (let i = 0; i < count; i++) {
+        const color = colorOrder[(startIndex + i) % 4];
+        const human = i === 0;
+
+        // Boty dostanou postavičky, které se liší od hráčovy.
+        const symbol = human
+          ? humanSymbol
+          : symbols[(i + colorOrder.indexOf(color)) % symbols.length];
+
+        players.push({
+          id: i,
+          color,
+          symbol,
+          human,
+          pieces: Array.from({ length: 4 }, (_, index) => ({
+            index,
+            progress: -1
+          }))
+        });
+      }
+
+      current = 0;
+      die = null;
+      phase = "roll";
+      busy = false;
+      movable = [];
+
+      document.getElementById("setupModal").hidden = true;
+      document.getElementById("dice").textContent = "—";
+      document.getElementById("status").textContent = "Tvůj tah. Hoď kostkou!";
+
+      drawBoard();
+      updateUI();
+    }
+
+    function updateUI() {
+      const player = players[current];
+      const rollButton = document.getElementById("rollBtn");
+
+      rollButton.disabled =
+        phase !== "roll" ||
+        busy ||
+        !player ||
+        !player.human;
+
+      document.getElementById("turnName").textContent = player
+        ? `${player.symbol} ${player.human ? "Tvůj tah" : "Tah soupeře"} · ${colors[player.color].name}`
+        : "Připraveno ke hře";
+
+      document.getElementById("turnDot").style.background =
+        player ? colors[player.color].hex : "#c74e42";
+
+      const playersBox = document.getElementById("players");
+      playersBox.replaceChildren();
+
+      players.forEach((p, index) => {
+        const row = document.createElement("div");
+        row.className = `player-row ${index === current ? "active" : ""}`;
+
+        const dot = document.createElement("span");
+        dot.className = "player-dot";
+        dot.style.background = colors[p.color].hex;
+
+        const name = document.createElement("span");
+        name.textContent = `${p.symbol} ${colors[p.color].name}`;
+
+        const type = document.createElement("span");
+        type.className = "player-type";
+        type.textContent = p.human ? "Ty" : "Bot";
+
+        row.append(dot, name, type);
+        playersBox.appendChild(row);
+      });
+
+      drawPieces();
+    }
+
+    function rollDice() {
+      if (phase !== "roll" || busy) return;
+
+      busy = true;
+      updateUI();
+
+      const diceElement = document.getElementById("dice");
+      const finalRoll = Math.floor(Math.random() * 6) + 1;
+
+      diceElement.classList.add("rolling");
+
+      const animation = setInterval(() => {
+        diceElement.textContent = Math.floor(Math.random() * 6) + 1;
+      }, 90);
+
+      setTimeout(() => {
+        clearInterval(animation);
+        diceElement.classList.remove("rolling");
+        die = finalRoll;
+        diceElement.textContent = die;
+        busy = false;
+
+        const player = players[current];
+
+        movable = player.pieces
+          .filter(piece => {
+            if (piece.progress >= 57) return false;
+
+            if (piece.progress === -1) {
+              return die === 6;
+            }
+
+            // Přesný hod je nutný pro dojití do cíle.
+            return piece.progress + die <= 57;
+          })
+          .map(piece => `${player.id}-${piece.index}`);
+
+        phase = "move";
+
+        if (movable.length === 0) {
+          document.getElementById("status").textContent = die === 6
+            ? "Žádný možný tah — šestka ti přesto dává další hod."
+            : "Žádný možný tah. Na řadě je další hráč.";
+
+          updateUI();
+          setTimeout(() => endTurn(die === 6), 1000);
+          return;
+        }
+
+        document.getElementById("status").textContent = player.human
+          ? "Klikni na zvýrazněnou figurku, kterou chceš posunout."
+          : "Soupeř přemýšlí…";
+
+        updateUI();
+
+        if (!player.human) {
+          setTimeout(() => {
+            const piece = chooseBotPiece(player);
+
+            if (piece) {
+              movePiece(player, piece);
+            }
+          }, 800);
+        }
+      }, 850);
+    }
+
+    function capturesOnMove(player, piece, target) {
+      const hit = [];
+      const firstStep = piece.progress === -1 ? 0 : piece.progress + 1;
+      const lastStep = Math.min(target, 51);
+
+      for (let step = firstStep; step <= lastStep; step++) {
+        const square = (colors[player.color].start + step) % 52;
+
+        for (const opponent of players) {
+          if (opponent.id === player.id) continue;
+
+          opponent.pieces.forEach(other => {
+            if (
+              other.progress >= 0 &&
+              other.progress <= 51 &&
+              (colors[opponent.color].start + other.progress) % 52 === square
+            ) {
+              hit.push(other);
+            }
+          });
+        }
+      }
+
+      return hit;
+    }
+
+    function chooseBotPiece(player) {
+      const options = player.pieces.filter(piece =>
+        movable.includes(`${player.id}-${piece.index}`)
+      );
+
+      if (options.length === 0) return null;
+
+      options.sort((a, b) => scorePiece(player, b) - scorePiece(player, a));
+      return options[0];
+    }
+
+    function scorePiece(player, piece) {
+      const target = piece.progress === -1 ? 0 : piece.progress + die;
+      const captures = capturesOnMove(player, piece, target).length;
+      const reachesGoal = target === 57 ? 1000 : 0;
+      const leavesHome = piece.progress === -1 ? 18 : 0;
+
+      return reachesGoal + captures * 120 + target + leavesHome + Math.random() * 3;
+    }
+
+    function pause(milliseconds) {
+      return new Promise(resolve => setTimeout(resolve, milliseconds));
+    }
+
+    async function movePiece(player, piece) {
+      const pieceKey = `${player.id}-${piece.index}`;
+
+      if (busy || !movable.includes(pieceKey)) return;
+
+      busy = true;
+      document.getElementById("rollBtn").disabled = true;
+
+      const target = piece.progress === -1 ? 0 : piece.progress + die;
+      movable = [];
+
+      while (piece.progress < target) {
+        piece.progress++;
+        drawPieces();
+        await pause(190);
+
+        // Vyhození soupeře při vstupu na jeho políčko.
+        if (piece.progress <= 51) {
+          const square = (colors[player.color].start + piece.progress) % 52;
+
+          for (const opponent of players) {
+            if (opponent.id === player.id) continue;
+
+            opponent.pieces.forEach(other => {
+              if (
+                other.progress >= 0 &&
+                other.progress <= 51 &&
+                (colors[opponent.color].start + other.progress) % 52 === square
+              ) {
+                other.progress = -1;
+                document.getElementById("status").textContent =
+                  `${player.symbol} vyhodil soupeřovu figurku zpátky do domečku!`;
+              }
+            });
+          }
+
+          drawPieces();
+        }
+      }
+
+      if (player.pieces.every(p => p.progress === 57)) {
+        phase = "over";
+        busy = false;
+
+        document.getElementById("status").textContent = player.human
+          ? `${player.symbol} vyhráváš! Veselé Vánoce! 🎄`
+          : `${player.symbol} vyhrál soupeř! Veselé Vánoce! 🎄`;
+
+        updateUI();
+        return;
+      }
+
+      const extraTurn = die === 6;
+      busy = false;
+      endTurn(extraTurn);
+    }
+
+    function endTurn(extraTurn) {
+      if (phase === "over") return;
+
+      if (!extraTurn) {
+        current = (current + 1) % players.length;
+      }
+
+      die = null;
+      movable = [];
+      phase = "roll";
+
+      const player = players[current];
+      document.getElementById("dice").textContent = "—";
+
+      document.getElementById("status").textContent = extraTurn
+        ? `${player.symbol} Šestka! Házíš ještě jednou.`
+        : player.human
+          ? "Tvůj tah. Hoď kostkou!"
+          : "Soupeř hází kostkou…";
+
+      updateUI();
+
+      if (!player.human) {
+        setTimeout(rollDice, 750);
+      }
+    }
+
+    document.getElementById("rollBtn").addEventListener("click", rollDice);
+    document.getElementById("startBtn").addEventListener("click", startGame);
+
+    document.getElementById("newGameBtn").addEventListener("click", () => {
+      document.getElementById("setupModal").hidden = false;
+    });
+
+    drawBoard();
+  </script>
+</body>
+</html>
+```
